@@ -134,7 +134,8 @@ class PlaylistBuilder:
             self.client = client
             self.root.after(0, lambda: self._show_tracks(found))
         except Exception as exc:
-            self.root.after(0, lambda: self._failed(str(exc)))
+            error = str(exc)
+            self.root.after(0, lambda err=error: self._failed(err))
 
     def _show_tracks(self, tracks):
         self.tracks = tracks
@@ -191,7 +192,8 @@ class PlaylistBuilder:
             url = playlist["external_urls"]["spotify"]
             self.root.after(0, lambda: self._finished(url, total))
         except Exception as exc:
-            self.root.after(0, lambda: self._failed(str(exc)))
+            error = str(exc)
+            self.root.after(0, lambda err=error: self._failed(err))
             self.root.after(0, lambda: self.create_button.config(state="normal"))
 
     def _finished(self, url, total):
